@@ -1,48 +1,60 @@
 import { useState } from 'react';
 
-type CounterProps = {
-  count: number;
-  onIncrement: () => void;
-  onDecrement: () => void;
-  onReset: () => void;
+type TextInputProps = {
+  text: string;
+  onChangeText: (value: string) => void;
+  onSubmit: () => void;
 };
 
-function Counter({
-  count,
-  onIncrement,
-  onDecrement,
-  onReset,
-}: CounterProps) {
+function TextInput({ text, onChangeText, onSubmit }: TextInputProps) {
   return (
-    <div id="counter">
-      <h1>カウンター</h1>
-      <p>現在のカウント： {count}</p>
+    <div>
+      <h2>テキスト入力</h2>
 
-      <button onClick={onIncrement}>+1</button>
+      <input
+        type="text"
+        value={text}
+        onChange={(e) => onChangeText(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key === "Enter") {
+            onSubmit();
+          }
+        }}
+      />
 
-      <button onClick={onDecrement}>-1</button>
-
-      <button onClick={onReset}>Reset</button>
-    </div>
+      <button onClick={() => {onSubmit}}>
+        判定
+      </button>
+    </div>  
   );
 }
 
 
 function App() {
-  const [count, setCount] = useState<number>(0);
+  const [text, setText] = useState<string>("");
+  const [message, setMessage] = useState<string>("");
+
+  const answer = "react";
+
+  const handleSubmit = () => {
+    if (text === answer) {
+      setMessage("correct");
+    } else {
+      setMessage("not correct");
+    }
+    setText("")
+  }
 
   return (
     <>
-      <Counter
-        count={count}
-        onIncrement={() => setCount(count + 1)}
-        onDecrement={() => {
-          if (count > 0) {
-            setCount(count - 1);
-          }
-        }}
-        onReset={() => setCount(0)}
+        <TextInput
+          text={text}
+          onChangeText={setText}
+          onSubmit={handleSubmit}
         />
+
+        <p>文字数： {text.length}</p>
+        <p>{message}</p>
     </>
   );
 }
